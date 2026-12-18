@@ -31,10 +31,10 @@ while read -r guess; do
   elif (( 10#$guess > secret )); then
     echo "It's lower than that, guess again:"
   else
+    echo "You guessed it in $tries tries. The secret number was $secret. Nice job!"
     psql -Xq -U freecodecamp -d number_guess -v name="$username" -v tries="$tries" -v ON_ERROR_STOP=1 <<'SQL' || exit 1
 INSERT INTO games (username, guesses) VALUES (:'name', :tries);
 SQL
-    echo "You guessed it in $tries tries. The secret number was $secret. Nice job!"
     break
   fi
 done
