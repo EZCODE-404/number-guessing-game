@@ -17,3 +17,21 @@ if (( games == 0 )); then
 else
   echo "Welcome back, $username! You have played $games games, and your best game took $best guesses."
 fi
+
+echo "Guess the secret number between 1 and 1000:"
+while read -r guess; do
+  if [[ ! $guess =~ ^[0-9]+$ ]]; then
+    echo "That is not an integer, guess again:"
+    continue
+  fi
+
+  ((tries++))
+  if (( 10#$guess < secret )); then
+    echo "It's higher than that, guess again:"
+  elif (( 10#$guess > secret )); then
+    echo "It's lower than that, guess again:"
+  else
+    echo "You guessed it in $tries tries. The secret number was $secret. Nice job!"
+    break
+  fi
+done
